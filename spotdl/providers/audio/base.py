@@ -101,7 +101,7 @@ class AudioProvider:
             ytdl_format = "bestaudio"
 
         yt_dlp_options = {
-            "format": ytdl_format,
+            # "format": ytdl_format,
             "quiet": True,
             "no_warnings": True,
             "encoding": "UTF-8",
@@ -109,7 +109,7 @@ class AudioProvider:
             "cookiefile": self.cookie_file,
             "outtmpl": str((get_temp_path() / "%(id)s.%(ext)s").resolve()),
             "retries": 5,
-            "extractor_args": {},
+            "extractor_args": {"youtube":{"player_js_version":"actual"}},
         }
 
         if yt_dlp_args:
